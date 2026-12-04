@@ -4,7 +4,8 @@
 	font-weight: var(--weight-bold);
 	color: var(--color-white);
 	background: var(--color-accent);
-	border-radius: var(--radius-sm);
+	border-radius: var(--radius-md);
+	cursor: pointer;
 	transition: background var(--transition);
 }
 

@@ -1,4 +1,4 @@
-import styles from "./header.module.css";
+import styles from "./button.module.css";
 
 export default function Button({ text, type = "button", onClick }) {
 	return (

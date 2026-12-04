@@ -1,3 +1,4 @@
+import Button from "../button/button";
 import styles from "./header.module.css";
 
 export default function Header() {
@@ -14,9 +15,10 @@ export default function Header() {
 					<a href="/contact">Contact</a>
 				</nav>
 				<div className={styles["cta"]}>
-					<a href="/book" className={styles["btn"]}>
-						Book Now
-					</a>
+					<Button
+						text="Book Now"
+						onClick={() => alert("Booking functionality coming soon!")}
+					/>
 				</div>
 			</div>
 		</header>
