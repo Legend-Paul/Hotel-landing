@@ -52,10 +52,11 @@
 
 	/* Layout */
 	--container: 70rem;
+	--header-height: 4rem;
 	--transition: 0.2s ease;
 
 	/* z-index */
-	--z-header: 10;
+	--z-header: 1000;
 	--z-overlay: 100;
 }
 
@@ -78,11 +79,13 @@ body {
 	background: var(--color-bg);
 	padding-bottom: var(--space-4);
 }
-
+main {
+	display: block;
+	/* margin-top: var(--header-height); */
+}
 section {
 	scroll-margin-top: 5rem;
-	margin: var(--space-3);
-	margin: var(--space-3);
+	margin: 0 var(--space-3);
 	min-height: 100vh;
 }
 
