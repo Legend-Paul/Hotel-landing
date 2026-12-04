@@ -3,12 +3,12 @@
 	padding: 0.8rem 1.75rem;
 	font-weight: var(--weight-bold);
 	color: var(--color-white);
-	background: var(--color-accent);
+	background-color: var(--color-accent);
 	border-radius: var(--radius-md);
 	cursor: pointer;
-	transition: background var(--transition);
+	transition: all var(--transition);
 }
 
 .btn:hover {
-	background: var(--color-accent-dark);
+	padding: 0.75rem 1.7rem;
 }

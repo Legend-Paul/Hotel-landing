@@ -11,6 +11,7 @@
 	--color-surface: #fbf8f3; /* header, alternate sections */
 	--color-text: #1d2a2b; /* body text */
 	--color-text-muted: #5f6e6e; /* secondary text */
+	--color-text-grey: #c2c5c5; /* secondary text */
 	--color-border: #ddd3c3; /* lines and borders */
 	--color-white: #ffffff;
 	--color-overlay: rgba(18, 60, 63, 0.65);
@@ -52,6 +53,10 @@
 	/* Layout */
 	--container: 70rem;
 	--transition: 0.2s ease;
+
+	/* z-index */
+	--z-header: 10;
+	--z-overlay: 100;
 }
 
 * {
@@ -71,6 +76,14 @@ body {
 	line-height: var(--line-height);
 	color: var(--color-text);
 	background: var(--color-bg);
+	padding-bottom: var(--space-4);
+}
+
+section {
+	scroll-margin-top: 5rem;
+	margin: var(--space-3);
+	margin: var(--space-3);
+	min-height: 100vh;
 }
 
 img {
@@ -102,7 +115,7 @@ h3 {
 	margin-bottom: var(--space-1);
 }
 p {
-	color: var(--color-text-muted);
+	color: var(--color-text-grey);
 }
 
 .container {
