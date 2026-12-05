@@ -86,7 +86,7 @@ main {
 section {
 	scroll-margin-top: 5rem;
 	margin: 0 var(--space-3);
-	min-height: 100vh;
+	min-height: 90vh;
 }
 
 img {

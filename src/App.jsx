@@ -1,5 +1,6 @@
 import Header from "./components/header/header.jsx";
 import Home from "./page/home/home";
+import About from "./page/about/about.jsx";
 
 function App() {
 	return (
@@ -7,6 +8,7 @@ function App() {
 			<Header />
 			<main>
 				<Home />
+				<About />
 			</main>
 		</>
 	);
