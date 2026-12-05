@@ -7,9 +7,11 @@ export default function About() {
 	return (
 		<section id="about" className={styles["about"]}>
 			<div className={styles["container"]}>
+				<h2>About Star Bytes</h2>
 				<div className={styles["content"]}>
-					<h2>About Star Bytes</h2>
-					<div className={styles["our-mission"]}>
+					<div
+						className={`${styles["our-mission"]} ${styles["about-section"]}`}
+					>
 						<div className={styles["image-container"]}>
 							<img src={about1} alt="Our Mission" />
 						</div>
@@ -24,7 +26,7 @@ export default function About() {
 							</p>
 						</div>
 					</div>
-					<div className={styles["our-vision"]}>
+					<div className={`${styles["our-vision"]} ${styles["about-section"]}`}>
 						<div className={styles["our-vision-content"]}>
 							<h3>Our Vision</h3>
 							<p>
@@ -41,7 +43,7 @@ export default function About() {
 					</div>
 					<div className={styles["our-values"]}>
 						<h3>Our Values</h3>
-						<ul>
+						<ul className={styles["values-list"]}>
 							<li>Exceptional Service</li>
 							<li>Attention to Detail</li>
 							<li>Comfort and Style</li>

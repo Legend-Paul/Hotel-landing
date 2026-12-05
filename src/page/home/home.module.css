@@ -19,8 +19,11 @@
 	display: grid;
 	gap: var(--space-1);
 }
-h1 {
+.home h1 {
 	color: var(--color-white);
+}
+.home p {
+	color: var(--color-text-grey);
 }
 .button-container button {
 	background-color: var(--color-secondary) !important;
