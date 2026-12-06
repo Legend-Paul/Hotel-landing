@@ -11,7 +11,7 @@ export default function Input({
 	maxLength,
 }) {
 	return (
-		<div className="container">
+		<div className={styles["container"]}>
 			<label htmlFor={id}>{label}</label>
 			<input
 				id={id}

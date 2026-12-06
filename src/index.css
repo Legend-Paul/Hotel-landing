@@ -15,6 +15,9 @@
 	--color-border: #ddd3c3; /* lines and borders */
 	--color-white: #ffffff;
 	--color-overlay: rgba(18, 60, 63, 0.65);
+	--color-info: #0303f5;
+	--color-success: #05fc05;
+	--color-error: #fd0404;
 
 	/* Fonts */
 	--font-serif: "Fraunces", Georgia, serif;

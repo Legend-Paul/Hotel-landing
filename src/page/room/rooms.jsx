@@ -6,6 +6,7 @@ import meetingsImg from "../../assets/rooms/meetings.jpg";
 import swimmingImg from "../../assets/rooms/swimming.jpg";
 import weddingImg from "../../assets/rooms/wedding.jpg";
 import Button from "../../components/button/button";
+import Input from "../../components/input/input";
 
 export default function Rooms() {
 	return (
@@ -17,18 +18,9 @@ export default function Rooms() {
 						<p>Fill out the form below to reserve your stay with us.</p>
 					</div>
 					<form className={styles["booking-form"]}>
-						<div className={styles["form-group"]}>
-							<label htmlFor="check-in">Check-in Date</label>
-							<input type="date" id="check-in" />
-						</div>
-						<div className={styles["form-group"]}>
-							<label htmlFor="check-out">Check-out Date</label>
-							<input type="date" id="check-out" />
-						</div>
-						<div className={styles["form-group"]}>
-							<label htmlFor="guests">Number of Guests</label>
-							<input type="number" id="guests" min="1" />
-						</div>
+						<Input id="check-in" type="date" label="Check-in Date" />
+						<Input id="check-out" type="date" label="Check-out Date" />
+						<Input id="guests" type="number" min="1" label="Number of Guests" />
 						<Button type="submit" text="Book Now" />
 					</form>
 				</div>
