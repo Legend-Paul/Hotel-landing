@@ -49,18 +49,6 @@ export default function About() {
 							<li>Comfort and Style</li>
 						</ul>
 					</div>
-					{/* <p>
-						Star Bytes is a premier hotel that offers a luxurious and
-						unforgettable experience for our guests. Our mission is to provide
-						exceptional service, comfort, and style in every aspect of your
-						stay.
-					</p>
-					<p>
-						We pride ourselves on our attention to detail, from our beautifully
-						designed rooms and suites to our world-class amenities. Our team is
-						dedicated to ensuring that every guest feels welcome and valued, and
-						we strive to create an environment where you can relax and unwind.
-					</p> */}
 				</div>
 			</div>
 		</section>
