@@ -119,7 +119,7 @@
 }
 
 /* responsive */
-@media (max-width: 850px) {
+@media (max-width: 48rem) {
 	.room-grid {
 		grid-template-columns: 1fr 1fr;
 		grid-template-rows: 10rem 10rem 12rem;
@@ -131,7 +131,7 @@
 	}
 }
 
-@media (max-width: 480px) {
+@media (max-width: 32rem) {
 	.room-grid {
 		grid-template-columns: 1fr;
 		grid-template-rows: none;
