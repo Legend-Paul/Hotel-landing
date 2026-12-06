@@ -7,8 +7,11 @@ export default function Input({
 	placeholder,
 	required,
 	name,
+	min,
+	max,
 	minLength,
 	maxLength,
+	onChange,
 }) {
 	return (
 		<div className={styles["container"]}>
@@ -19,8 +22,11 @@ export default function Input({
 				placeholder={placeholder}
 				required={required}
 				name={name}
+				min={min}
+				max={max}
 				minLength={minLength}
 				maxLength={maxLength}
+				onChange={onChange}
 			/>
 		</div>
 	);
