@@ -46,40 +46,99 @@
 	border-top-left-radius: var(--radius-md);
 	border-top-right-radius: var(--radius-md);
 }
-.form-group {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-1);
-}
-.form-group label {
-	font-weight: var(--weight-bold);
-	color: var(--color-text-muted);
-	font-size: var(--text-sm);
-}
 
-.form-group input {
-	padding: var(--space-2);
-	border-radius: var(--radius-sm);
-	border: var(--border);
-	font-size: var(--text-sm);
-	font: inherit;
-	color: var(--color-text);
-	background-color: var(--color-white);
-	border: var(--border);
-	border-radius: var(--radius-sm);
-	transition:
-		border-color var(--transition),
-		box-shandow var(--transition);
-}
-
-.form-group input:focus {
-	outline: none;
-	border-color: var(--color-secondary);
-	box-shadow: 0 0 0 0.2rem rgba(47, 125, 120, 0.2);
-}
 .booking-form button {
 	padding: var(--space-2) var(--space-3);
 	font-weight: bold;
 	border: none;
 	border-radius: var(--radius-sm);
+}
+
+/* image grid */
+.room-grid {
+	display: grid;
+	grid-template-columns: 1.2fr 1fr 1fr;
+	grid-template-rows: 10rem 10rem 12rem;
+	gap: var(--space-2);
+	grid-template-areas:
+		"accommodation dining meetings"
+		"accommodation facilities wedding"
+		"swimming swimming swimming";
+}
+
+.accommodation {
+	grid-area: accommodation;
+}
+
+.dining {
+	grid-area: dining;
+}
+
+.meetings {
+	grid-area: meetings;
+}
+
+.facilities {
+	grid-area: facilities;
+}
+
+.wedding {
+	grid-area: wedding;
+}
+
+.swimming {
+	grid-area: swimming;
+}
+
+.room {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow);
+}
+
+.room img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform var(--transition-md);
+}
+
+.room:hover img {
+	transform: scale(1.08);
+}
+
+.room h3 {
+	position: absolute;
+	inset: auto 0 0 0;
+	margin: 0;
+	padding: var(--space-4) var(--space-2) var(--space-2);
+	font-size: var(--text-xl);
+	color: var(--color-white);
+	background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+/* responsive */
+@media (max-width: 850px) {
+	.room-grid {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: 10rem 10rem 12rem;
+		grid-template-areas:
+			"accommodation accommodation"
+			"dining meetings"
+			"facilities wedding"
+			"swimming swimming";
+	}
+}
+
+@media (max-width: 480px) {
+	.room-grid {
+		grid-template-columns: 1fr;
+		grid-template-rows: none;
+		grid-auto-rows: 12rem;
+		grid-template-areas: none;
+	}
+	.room-grid > * {
+		grid-area: auto;
+	}
 }

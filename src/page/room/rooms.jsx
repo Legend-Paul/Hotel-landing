@@ -1,7 +1,7 @@
 import styles from "./rooms.module.css";
 import accommodationImg from "../../assets/rooms/accommodation.jpg";
-import dinningImg from "../../assets/rooms/dinning.jpg";
-import gymImg from "../../assets/rooms/gym.jpg";
+import diningImg from "../../assets/rooms/dining.jpg";
+import facilitiesImg from "../../assets/rooms/facilities.jpg";
 import meetingsImg from "../../assets/rooms/meetings.jpg";
 import swimmingImg from "../../assets/rooms/swimming.jpg";
 import weddingImg from "../../assets/rooms/wedding.jpg";
@@ -107,16 +107,16 @@ export default function Rooms() {
 						<img src={accommodationImg} alt="Accommodation" />
 						<h3>Accommodation</h3>
 					</div>
-					<div className={`${styles["dinning"]} ${styles["room"]}`}>
-						<img src={dinningImg} alt="Dinning" />
-						<h3>Dinning</h3>
+					<div className={`${styles["dining"]} ${styles["room"]}`}>
+						<img src={diningImg} alt="Dining" />
+						<h3>Dining</h3>
 					</div>
 					<div className={`${styles["meetings"]} ${styles["room"]}`}>
 						<img src={meetingsImg} alt="Conferences & meetings" />
 						<h3>Conferences & meetings</h3>
 					</div>
 					<div className={`${styles["facilities"]} ${styles["room"]}`}>
-						<img src={gymImg} alt="Service & Facilities" />
+						<img src={facilitiesImg} alt="Service & Facilities" />
 						<h3>Service & Facilities</h3>
 					</div>
 					<div className={`${styles["wedding"]} ${styles["room"]}`}>
