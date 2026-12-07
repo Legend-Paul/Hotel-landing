@@ -142,3 +142,138 @@
 		grid-area: auto;
 	}
 }
+
+/* special offers */
+.special-offers {
+	text-align: center;
+}
+
+.special-offers > h3 {
+	color: var(--color-primary);
+}
+
+.special-offers > h4 {
+	margin-bottom: var(--space-1);
+	font-size: var(--text-lg);
+	color: var(--color-accent);
+}
+
+.special-offers > p {
+	max-width: 40rem;
+	margin: 0 auto var(--space-4);
+	color: var(--color-text-muted);
+}
+
+.offers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+	gap: var(--space-1);
+	text-align: left;
+}
+
+.offer-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background-color: var(--color-white);
+	border: var(--border);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow);
+	transition:
+		transform var(--transition),
+		box-shadow var(--transition);
+}
+
+.offer-card:hover {
+	transform: translateY(-0.25rem);
+}
+
+.offer-image {
+	position: relative;
+	overflow: hidden;
+}
+
+.offer-image img {
+	width: 100%;
+	object-fit: cover;
+	aspect-ratio: 16/10;
+	transition: transform var(--transition);
+}
+
+.offer-card:hover .offer-image img {
+	transform: scale(1.06);
+}
+
+.offer-badge {
+	position: absolute;
+	top: var(--space-2);
+	left: var(--space-2);
+	padding: calc(var(--space-1) / 2)
+		calc(calc(var(--space-1) / 2) + var(--space-1));
+	font-size: var(--text-sm);
+	font-weight: var(--weight-bold);
+	background-color: var(--color-accent);
+	border-radius: var(--radius-sm);
+}
+
+.offer-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	padding: var(--space-2);
+}
+
+.offer-body h4 {
+	margin-bottom: var(--space-1);
+	font-size: var(--text-xl);
+	color: var(--color-primary);
+}
+
+.offer-body p {
+	margin-bottom: var(--space-2);
+	color: var(--color-text-muted);
+}
+
+.offer-meta {
+	display: flex;
+	gap: var(--space-2);
+	margin-bottom: var(--space-3);
+	list-style: none;
+	font-size: var(--text-sm);
+	font-weight: var(--weight-bold);
+	color: var(--color-primary);
+}
+
+.offer-footer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: var(--space-2);
+	margin-top: auto;
+	padding-top: var(--space-2);
+	border-top: var(--border);
+}
+
+.offer-price {
+	display: flex;
+	flex-direction: column;
+}
+
+.offer-price s {
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+.offer-price strong {
+	font-family: var(--font-serif);
+	font-size: var(--text-xl);
+	color: var(--color-primary);
+}
+
+.offer-footer {
+	padding: 0.65rem 1.25rem;
+	font: inherit;
+	font-weight: var(--weight-bold);
+	color: var(--color-white);
+	border: none;
+}
