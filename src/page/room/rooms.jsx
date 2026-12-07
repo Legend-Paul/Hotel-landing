@@ -5,9 +5,52 @@ import facilitiesImg from "../../assets/rooms/facilities.jpg";
 import meetingsImg from "../../assets/rooms/meetings.jpg";
 import swimmingImg from "../../assets/rooms/swimming.jpg";
 import weddingImg from "../../assets/rooms/wedding.jpg";
+
+import suiteImg from "../../assets/rooms/suite.jpg";
+import familyImg from "../../assets/rooms/family.jpg";
+import weekendImg from "../../assets/rooms/weekend.jpg";
+
 import Button from "../../components/button/button";
 import Input from "../../components/input/input";
 import { useState } from "react";
+
+const offers = [
+	{
+		id: 1,
+		name: "Romantic Gateway",
+		image: suiteImg,
+		description:
+			"A night in our deluxe suite with dinner for two and late checkout.",
+		people: 2,
+		nights: 1,
+		oldPrice: 18000,
+		price: 14500,
+		badge: "20% off",
+	},
+	{
+		id: 2,
+		name: "Family Escape",
+		image: familyImg,
+		description:
+			"Two connecting rooms, breakefast includedand a free pool access for kids",
+		people: 4,
+		nights: 2,
+		oldPrice: 42000,
+		price: 35000,
+		badge: "Best value",
+	},
+	{
+		id: 3,
+		name: "Weekend Retreat",
+		image: weekendImg,
+		description: "Friday to sunday stay with spa credit and a welcome drink",
+		people: 4,
+		nights: 2,
+		oldPrice: 42000,
+		price: 35000,
+		badge: "Limited",
+	},
+];
 
 const toDateString = (date) => {
 	const year = date.getFullYear();
@@ -128,7 +171,63 @@ export default function Rooms() {
 						<h3>Swimming</h3>
 					</div>
 				</div>
+
+				<div className={styles["special-offers"]}>
+					<h3>Special offers</h3>
+					<h4>Best offer of the month</h4>
+					<p>
+						Experience fantastic benefit and obtain better rates when you make a
+						direct booking on our official website
+					</p>
+					<div className={styles["offers"]}>
+						{offers.map((offer) => (
+							<OfferCard key={offer.id} offer={offer} />
+						))}
+					</div>
+				</div>
 			</div>
 		</section>
+	);
+}
+
+function OfferCard({ offer }) {
+	const { name, image, description, people, nights, oldPrice, price, badge } =
+		offer;
+
+	const formatPrice = (amount) =>
+		new Intl.NumberFormat("en-KE", {
+			style: "currency",
+			currency: "KES",
+			maximumFractionDigits: 0,
+		}).format(amount);
+
+	return (
+		<article className={styles["offer-card"]}>
+			<div className={styles["offer-image"]}>
+				<img src={image} alt={name} />
+				{badge && <span className={styles["offer-badge"]}></span>}
+			</div>
+			<div className={styles["offer-body"]}>
+				<div className={styles["offer-body"]}>
+					<h4>{name}</h4>
+					<p>{description}</p>
+				</div>
+				<ul className={styles["offer-meta"]}>
+					<li>
+						{people} {people === 1 ? "person" : "people"}
+					</li>
+					<li>
+						{nights} {nights === 1 ? "night" : "nights"}
+					</li>
+				</ul>
+				<div className={styles["offer-footer"]}>
+					<div className={styles["offer-price"]}>
+						{oldPrice && <s>{formatPrice(oldPrice)}</s>}
+						<strong>{formatPrice(price)}</strong>
+					</div>
+					<Button text="Book offer" />
+				</div>
+			</div>
+		</article>
 	);
 }
