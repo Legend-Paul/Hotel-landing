@@ -3,6 +3,43 @@ import Input from "../../components/input/input";
 import TextArea from "../../components/textarea/textarea";
 import styles from "./contact.module.css";
 
+const faqs = [
+	{
+		id: 1,
+		question: `Which are the check-in and check-out times?`,
+		answer: `Check-in is from 2:00 PM and check-out is from 11:00 AM. Early check-in 
+			and late check-out are available on request.`,
+	},
+	{
+		id: 2,
+		question: `Is breakfast included in the room price?`,
+		answer: `Breakfast is included in the selected offers. Otherwise it can be added 
+			to any booking at the front desk or when you reverse.`,
+	},
+	{
+		id: 3,
+		question: `Do you offer transport transfers?`,
+		answer: `Yes. Contact us with your arrival details and we arrange a pickup from you.`,
+	},
+	{
+		id: 4,
+		question: `What is your cancellation policy?`,
+		answer: `You can cancell free of charge up to 48 hours before check-in. Later 
+			cancellation maybe charged for the first night.`,
+	},
+	{
+		id: 5,
+		question: `Can i host a wedding or a conference at the hotel?`,
+		answer: `Yes we have spaces for weddings, meetings and events. Send your 
+			date and number of guests and we will prepare a quote`,
+	},
+	{
+		id: 6,
+		question: `Is parking available?`,
+		answer: `Free secure parking is available for all guest.`,
+	},
+];
+
 export default function Contact() {
 	return (
 		<section className={styles["contact"]}>
@@ -18,11 +55,11 @@ export default function Contact() {
 				</div>
 			</div>
 			<div className="content">
-				<div className="contact-info"></div>
-				<article className="f-a-q"></article>
-				<form method="post">
+				<div className="contact-info">
+					<HotelInfo />
 					<ContactForm />
-				</form>
+					<Faq />
+				</div>
 			</div>
 		</section>
 	);
@@ -77,5 +114,21 @@ function ContactForm() {
 			/>
 			<Button text="Submit Message" type="submit" />
 		</form>
+	);
+}
+
+function Faq() {
+	return (
+		<div className="faq">
+			<h3>Frequently Asked Questions</h3>
+			<div className="faq-list">
+				{faqs.map((faq) => (
+					<details key={faq.id} className="faq-item">
+						<summary className="faq-question">{faq.question}</summary>
+						<p className="faq-answer">{faq.answer}</p>
+					</details>
+				))}
+			</div>
+		</div>
 	);
 }
