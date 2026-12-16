@@ -5,7 +5,7 @@ export default function Input({
 	type = "text",
 	label,
 	placeholder,
-	required,
+	required = true,
 	name,
 	min,
 	max,
