@@ -59,3 +59,69 @@
 .details a:hover {
 	color: var(--color-secondary);
 }
+
+/* form */
+.contact-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	padding: var(--space-3);
+	background-color: var(--color-white);
+	border: var(--border);
+}
+
+/* faq */
+.faq h3 {
+	margin-bottom: var(--space-3);
+	color: var(--color-primary);
+}
+
+.faq-list {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+
+.faq-item {
+	background-color: var(--color-white);
+	border: var(--border);
+	border-radius: var(--radius-md);
+	overflow: hidden;
+}
+
+.faq-item summary {
+	position: relative;
+	padding: var(--space-2) 3rem var(--space-2) var(--space-2);
+	font-weight: var(--weight-bold);
+	color: var(--color-primary);
+	cursor: pointer;
+	list-style: none;
+}
+
+.faq-item summary::webkit-details-marker {
+	display: none;
+}
+
+.faq-item summary::after {
+	content: "+";
+	position: absolute;
+	right: var(--space-2);
+	top: 50%;
+	transform: translateY(-50%);
+	font-size: var(--text-xl);
+	color: var(--color-accent);
+	transition: transform var(--transition);
+}
+
+.faq summary::after {
+	content: "\2212";
+}
+
+.faq-item[open] {
+	border-color: var(--color-accent);
+}
+
+.faq p {
+	padding: 0 var(--space-2) var(--space-2);
+	line-height: 1.7;
+}
