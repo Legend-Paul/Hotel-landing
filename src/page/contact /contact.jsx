@@ -43,21 +43,18 @@ const faqs = [
 export default function Contact() {
 	return (
 		<section className={styles["contact"]}>
-			<div className="container">
-				<div className="heading">
+			<div className={styles["container"]}>
+				<div className={styles["heading"]}>
 					<h2>Contact Page</h2>
 					<p>
 						Have a question or ready to book? We would love to here from you.
 					</p>
 				</div>
-				<div className="contact-image">
-					<h3>Get In Touch</h3>
-				</div>
-			</div>
-			<div className="content">
-				<div className="contact-info">
-					<HotelInfo />
-					<ContactForm />
+				<div className={styles["content"]}>
+					<div className={styles["contact-info"]}>
+						<HotelInfo />
+						<ContactForm />
+					</div>
 					<Faq />
 				</div>
 			</div>
@@ -67,7 +64,7 @@ export default function Contact() {
 
 function HotelInfo() {
 	return (
-		<ul className="details">
+		<ul className={styles["details"]}>
 			<li>
 				<strong>Adress</strong>
 				<span>123 Hotel Road, Nyeri</span>
@@ -90,7 +87,7 @@ function HotelInfo() {
 
 function ContactForm() {
 	return (
-		<form className="contact-form">
+		<form className={styles["contact-form"]}>
 			<Input
 				id="name"
 				type="text"
@@ -119,13 +116,13 @@ function ContactForm() {
 
 function Faq() {
 	return (
-		<div className="faq">
+		<div className={styles["faq"]}>
 			<h3>Frequently Asked Questions</h3>
-			<div className="faq-list">
+			<div className={styles["faq-list"]}>
 				{faqs.map((faq) => (
-					<details key={faq.id} className="faq-item">
-						<summary className="faq-question">{faq.question}</summary>
-						<p className="faq-answer">{faq.answer}</p>
+					<details key={faq.id} className={styles["faq-item"]}>
+						<summary className={styles["faq-question"]}>{faq.question}</summary>
+						<p className={styles["faq-answer"]}>{faq.answer}</p>
 					</details>
 				))}
 			</div>

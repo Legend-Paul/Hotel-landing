@@ -1,0 +1,61 @@
+.contact {
+	padding-block: var(--space-5);
+	background-color: var(--color-surface);
+}
+
+.container {
+	width: min(100% - 2rem, var(--container));
+	margin-inline: auto;
+}
+
+.heading {
+	margin-bottom: var(--space-4);
+	text-align: center;
+}
+
+.heading h2 {
+	margin-bottom: var(--space-1);
+	color: var(--color-primary);
+}
+
+.heading p {
+	margin-inline: auto;
+	color: var(--color-text-muted);
+}
+
+.content {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-4);
+	align-items: start;
+}
+/* contact details */
+
+.details {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--space-2);
+	margin-bottom: var(--space-3);
+	list-style: none;
+}
+
+.details li {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding: var(--space-2);
+	background-color: var(--color-white);
+	border: var(--border);
+	border-left: 0.25rem solid var(--color-accent);
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+	color: var(--color-text-muted);
+}
+
+.details strong {
+	color: var(--color-primary);
+}
+
+.details a:hover {
+	color: var(--color-secondary);
+}

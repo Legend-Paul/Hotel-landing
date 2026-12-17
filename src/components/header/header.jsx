@@ -32,3 +32,15 @@ export default function Header() {
 		</header>
 	);
 }
+
+function SideBar() {
+	return (
+		<nav>
+			{links.map((link) => (
+				<a key={link.id} href={`#${link.id}`}>
+					{link.label}
+				</a>
+			))}
+		</nav>
+	);
+}
