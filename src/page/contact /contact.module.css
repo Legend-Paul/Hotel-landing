@@ -125,3 +125,15 @@
 	padding: 0 var(--space-2) var(--space-2);
 	line-height: 1.7;
 }
+
+@media (max-width: 56rem) {
+	.content {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 32rem) {
+	.details {
+		grid-template-columns: 1fr;
+	}
+}
