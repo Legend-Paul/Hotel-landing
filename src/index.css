@@ -56,12 +56,15 @@
 	/* Layout */
 	--container: 70rem;
 	--header-height: 4rem;
+
+	/* transition */
 	--transition: 0.2s ease;
 	--transition-md: 0.4s ease;
 	--transition-slow: 0.6s ease;
 
 	/* z-index */
-	--z-header: 1000;
+	--z-sidebar: 200;
+	--z-header: 150;
 	--z-overlay: 100;
 }
 

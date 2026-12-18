@@ -42,7 +42,7 @@ const faqs = [
 
 export default function Contact() {
 	return (
-		<section className={styles["contact"]}>
+		<section id="contact" className={styles["contact"]}>
 			<div className={styles["container"]}>
 				<div className={styles["heading"]}>
 					<h2>Contact Page</h2>

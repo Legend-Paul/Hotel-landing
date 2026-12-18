@@ -35,7 +35,7 @@ export default function Header() {
 					Star Bytes
 				</a>
 				<DesktopNav />
-				<div className={styles["action"]}>
+				<div className={styles["actions"]}>
 					<div className={styles["cta"]}>
 						<Button text="Book Now" onClick={scrollToRooms} />
 					</div>
@@ -53,7 +53,7 @@ export default function Header() {
 					<span></span>
 				</button>
 			</div>
-			<SideBar open={open} onclose={() => setOpen(false)} />
+			<SideBar open={open} setOpen={setOpen} onclose={() => setOpen(false)} />
 		</header>
 	);
 }
@@ -70,16 +70,28 @@ function DesktopNav() {
 	);
 }
 
-function SideBar({ open, onClose }) {
+function SideBar({ open, setOpen, onClose }) {
 	return (
 		<div
-			className={`${styles["backdrop"]} ${open ? styles["shown"] : ""}`}
+			className={`${styles["backdrop"]} ${open ? styles["show"] : ""}`}
 			onClick={onclose}
 		>
 			<aside
 				id="sidebar"
 				className={`${styles["sidebar"]} ${open ? styles["open"] : ""}`}
 			>
+				<button
+					type="button"
+					className={styles["close-btn"]}
+					aria-label={"Close menu"}
+					aria-controls="sidebar"
+					aria-expanded={!open}
+					onClick={() => setOpen((open) => !open)}
+				>
+					<span></span>
+					<span></span>
+				</button>
+
 				<nav aria-label="mobile">
 					{links.map((link) => (
 						<a
