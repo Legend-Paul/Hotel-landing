@@ -2,6 +2,10 @@ import homepageImg from "../../assets/home1.jpg";
 import Button from "../../components/button/button";
 import styles from "./home.module.css";
 
+const scrollTorooms = () => {
+	document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" });
+};
+
 export default function Home() {
 	return (
 		<section id="home" className={styles["home"]}>
@@ -19,7 +23,7 @@ export default function Home() {
 					</p>
 				</div>
 				<div className={styles["button-container"]}>
-					<Button text="View Rooms" href="#rooms" />
+					<Button text="View Rooms" href="#rooms" onClick={scrollTorooms} />
 				</div>
 			</div>
 		</section>
