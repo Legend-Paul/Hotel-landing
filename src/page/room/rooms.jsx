@@ -103,90 +103,121 @@ export default function Rooms() {
 	return (
 		<section id="rooms" className={styles["rooms"]}>
 			<div className={styles["container"]}>
-				<div className={styles["book-a-room"]}>
-					<div className={styles["room-heading"]}>
-						<h2>Book a Room</h2>
-						<p>Fill out the form below to reserve your stay with us.</p>
-					</div>
-					<form
-						className={styles["booking-form"]}
-						method="POST"
-						onSubmit={handleSubmit}
-					>
-						<p className={styles["error"]}>{error}</p>
-						<Input
-							id="check-in"
-							type="date"
-							label="Check-in Date"
-							onChange={handleCheckIn}
-							min={today}
-							required
-							placeholder={"mm/dd/yyyy"}
-						/>
-						<Input
-							id="check-out"
-							type="date"
-							label="Check-out Date"
-							onChange={handleCheckOut}
-							min={checkIn ? addDays(checkIn, 1) : today}
-							required
-						/>
-						<Input
-							id="guests"
-							type="number"
-							min="1"
-							max="10"
-							label="Number of Guests"
-							onChange={handleGuests}
-							required
-							placeholder={"e.g 1"}
-						/>
-						<Button type="submit" text="Book Now" />
-					</form>
-				</div>
-
-				<div className={styles["room-grid"]}>
-					<div className={`${styles["accommodation"]} ${styles["room"]}`}>
-						<img src={accommodationImg} alt="Accommodation" />
-						<h3>Accommodation</h3>
-					</div>
-					<div className={`${styles["dining"]} ${styles["room"]}`}>
-						<img src={diningImg} alt="Dining" />
-						<h3>Dining</h3>
-					</div>
-					<div className={`${styles["meetings"]} ${styles["room"]}`}>
-						<img src={meetingsImg} alt="Conferences & meetings" />
-						<h3>Conferences & meetings</h3>
-					</div>
-					<div className={`${styles["facilities"]} ${styles["room"]}`}>
-						<img src={facilitiesImg} alt="Service & Facilities" />
-						<h3>Service & Facilities</h3>
-					</div>
-					<div className={`${styles["wedding"]} ${styles["room"]}`}>
-						<img src={weddingImg} alt="Wedding" />
-						<h3>Wedding</h3>
-					</div>
-					<div className={`${styles["swimming"]} ${styles["room"]}`}>
-						<img src={swimmingImg} alt="Swimming" />
-						<h3>Swimming</h3>
-					</div>
-				</div>
-
-				<div className={styles["special-offers"]}>
-					<h3>Special offers</h3>
-					<h4>Best offer of the month</h4>
-					<p>
-						Experience fantastic benefit and obtain better rates when you make a
-						direct booking on our official website
-					</p>
-					<div className={styles["offers"]}>
-						{offers.map((offer) => (
-							<OfferCard key={offer.id} offer={offer} />
-						))}
-					</div>
-				</div>
+				<BookingForm
+					checkIn={checkIn}
+					today={today}
+					handleCheckIn={handleCheckIn}
+					handleCheckOut={handleCheckOut}
+					handleGuests={handleGuests}
+					error={error}
+				/>
+				<RoomGrid />
+				<Offer />
 			</div>
 		</section>
+	);
+}
+
+function BookingForm({
+	checkIn,
+	today,
+	handleCheckIn,
+	handleCheckOut,
+	handleGuests,
+	handleSubmit,
+	error,
+}) {
+	return (
+		<div className={styles["book-a-room"]}>
+			<div className={styles["room-heading"]}>
+				<h2>Book a Room</h2>
+				<p>Fill out the form below to reserve your stay with us.</p>
+			</div>
+			<form
+				className={styles["booking-form"]}
+				method="POST"
+				onSubmit={handleSubmit}
+			>
+				<p className={styles["error"]}>{error}</p>
+				<Input
+					id="check-in"
+					type="date"
+					label="Check-in Date"
+					onChange={handleCheckIn}
+					min={today}
+					required
+					placeholder={"mm/dd/yyyy"}
+				/>
+				<Input
+					id="check-out"
+					type="date"
+					label="Check-out Date"
+					onChange={handleCheckOut}
+					min={checkIn ? addDays(checkIn, 1) : today}
+					required
+				/>
+				<Input
+					id="guests"
+					type="number"
+					min="1"
+					max="10"
+					label="Number of Guests"
+					onChange={handleGuests}
+					required
+					placeholder={"e.g 1"}
+				/>
+				<Button type="submit" text="Book Now" />
+			</form>
+		</div>
+	);
+}
+
+function RoomGrid() {
+	return (
+		<div className={styles["room-grid"]}>
+			<div className={`${styles["accommodation"]} ${styles["room"]}`}>
+				<img src={accommodationImg} alt="Accommodation" />
+				<h3>Accommodation</h3>
+			</div>
+			<div className={`${styles["dining"]} ${styles["room"]}`}>
+				<img src={diningImg} alt="Dining" />
+				<h3>Dining</h3>
+			</div>
+			<div className={`${styles["meetings"]} ${styles["room"]}`}>
+				<img src={meetingsImg} alt="Conferences & meetings" />
+				<h3>Conferences & meetings</h3>
+			</div>
+			<div className={`${styles["facilities"]} ${styles["room"]}`}>
+				<img src={facilitiesImg} alt="Service & Facilities" />
+				<h3>Service & Facilities</h3>
+			</div>
+			<div className={`${styles["wedding"]} ${styles["room"]}`}>
+				<img src={weddingImg} alt="Wedding" />
+				<h3>Wedding</h3>
+			</div>
+			<div className={`${styles["swimming"]} ${styles["room"]}`}>
+				<img src={swimmingImg} alt="Swimming" />
+				<h3>Swimming</h3>
+			</div>
+		</div>
+	);
+}
+
+function Offer() {
+	return (
+		<div className={styles["special-offers"]}>
+			<h3>Special offers</h3>
+			<h4>Best offer of the month</h4>
+			<p>
+				Experience fantastic benefit and obtain better rates when you make a
+				direct booking on our official website
+			</p>
+			<div className={styles["offers"]}>
+				{offers.map((offer) => (
+					<OfferCard key={offer.id} offer={offer} />
+				))}
+			</div>
+		</div>
 	);
 }
 
