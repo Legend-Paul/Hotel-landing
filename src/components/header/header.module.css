@@ -42,6 +42,10 @@
 	color: var(--color-accent);
 }
 
+a.active {
+	color: var(--color-accent);
+}
+
 .actions {
 	display: flex;
 	align-items: center;

@@ -38,7 +38,7 @@ export default function Header() {
 				<a href="/" className={styles["logo"]}>
 					Star Bytes
 				</a>
-				<DesktopNav />
+				<DesktopNav active={active} />
 				<div className={styles["actions"]}>
 					<div className={styles["cta"]}>
 						<Button text="Book Now" onClick={scrollToRooms} />
@@ -62,11 +62,15 @@ export default function Header() {
 	);
 }
 
-function DesktopNav() {
+function DesktopNav({ active }) {
 	return (
 		<nav className={styles["nav"]}>
 			{links.map((link) => (
-				<a key={link.id} href={`#${link.id}`}>
+				<a
+					key={link.id}
+					href={`#${link.id}`}
+					className={link.id === active ? `${styles["active"]}` : ""}
+				>
 					{link.label}
 				</a>
 			))}
@@ -103,6 +107,7 @@ function SideBar({ open, setOpen, onClose }) {
 							href={`#${link.id}`}
 							onClick={onClose}
 							tabIndex={open ? 0 : -1}
+							className={`${styles["active"]}`}
 						>
 							{link.label}
 						</a>
