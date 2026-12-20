@@ -109,6 +109,7 @@ export default function Rooms() {
 					handleCheckIn={handleCheckIn}
 					handleCheckOut={handleCheckOut}
 					handleGuests={handleGuests}
+					handleSubmit={handleSubmit}
 					error={error}
 				/>
 				<RoomGrid />

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Button from "../button/button";
 import styles from "./header.module.css";
+import UseScrollSpy from "../../utils/useScrollSpy";
 
 const links = [
 	{ label: "Home", id: "home" },
@@ -9,12 +10,15 @@ const links = [
 	{ label: "Contact", id: "contact" },
 ];
 
+const sectionIds = links.map((link) => link.id);
+
 const scrollToRooms = () => {
 	document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" });
 };
 
 export default function Header() {
 	const [open, setOpen] = useState(false);
+	const active = UseScrollSpy(sectionIds);
 
 	useEffect(() => {
 		if (!open) return;

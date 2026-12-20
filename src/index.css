@@ -17,6 +17,7 @@
 	--color-overlay: rgba(18, 60, 63, 0.65);
 	--color-info: #0303f5;
 	--color-success: #05fc05;
+	--color-error-light: #fd8484;
 	--color-error: #fd0404;
 
 	/* Fonts */
@@ -28,6 +29,7 @@
 	--line-height-tight: 1.2;
 
 	/* Font sizes */
+	--text-xs: 0.7rem;
 	--text-sm: 0.9rem;
 	--text-base: 1rem;
 	--text-lg: 1.125rem;
