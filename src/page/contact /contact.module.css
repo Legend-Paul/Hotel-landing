@@ -50,6 +50,12 @@
 	border-radius: var(--radius-sm);
 	font-size: var(--text-sm);
 	color: var(--color-text-muted);
+	cursor: pointer;
+	transition: transform var(--transition);
+}
+
+.details li:hover {
+	transform: translateY(-2px);
 }
 
 .details strong {

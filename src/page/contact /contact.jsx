@@ -3,6 +3,8 @@ import Input from "../../components/input/input";
 import TextArea from "../../components/textarea/textarea";
 import styles from "./contact.module.css";
 
+const ADDRESS = "Star Bytes Hotel, 123 Hotel Room";
+const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 const faqs = [
 	{
 		id: 1,
@@ -67,7 +69,9 @@ function HotelInfo() {
 		<ul className={styles["details"]}>
 			<li>
 				<strong>Adress</strong>
-				<span>123 Hotel Road, Nyeri</span>
+				<a href={mapsLink} target="_blank" rel="noopener noreferrer">
+					123 Hotel Road, Nyeri
+				</a>
 			</li>
 			<li>
 				<strong>Phone</strong>
@@ -79,7 +83,7 @@ function HotelInfo() {
 			</li>
 			<li>
 				<strong>Reception</strong>
-				<span>Open 24 hours</span>
+				<a href="http://wa.me/+254708521286">Open 24 hours</a>
 			</li>
 		</ul>
 	);
