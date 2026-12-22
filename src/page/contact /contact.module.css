@@ -40,6 +40,7 @@
 }
 
 .details li {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
@@ -51,16 +52,28 @@
 	font-size: var(--text-sm);
 	color: var(--color-text-muted);
 	cursor: pointer;
-	transition: transform var(--transition);
-	position: relative;
+	transition: all var(--transition);
 }
 
 .details li:hover {
 	transform: translateY(-2px);
+	box-shadow: var(--shadow);
 }
 
-.details strong {
-	color: var(--color-primary);
+.details .icon {
+	flex: none;
+	box-sizing: content-box;
+	width: 1.25rem;
+	height: 1.25rem;
+	padding: 0.6rem;
+	color: var(--color-white);
+	background-color: var(--color-accent);
+	border-radius: var(--radius-full);
+}
+
+.details a {
+	color: var(--color-text);
+	overflow-wrap: anywhere;
 }
 
 .details a::after {
