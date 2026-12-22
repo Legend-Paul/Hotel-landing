@@ -42,6 +42,30 @@ const faqs = [
 	},
 ];
 
+const icons = {
+	address: (
+		<>
+			<path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+			<circle cx="12" cy="10" r="3" />
+		</>
+	),
+	phone: (
+		<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+	),
+	email: (
+		<>
+			<path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" />
+			<polyline points="22 6 12 13 2 6" />
+		</>
+	),
+	reception: (
+		<>
+			<circle cx="12" cy="12" r="10" />
+			<polyline points="12 6 12 12 16 14" />
+		</>
+	),
+};
+
 export default function Contact() {
 	return (
 		<section id="contact" className={styles["contact"]}>
@@ -64,26 +88,62 @@ export default function Contact() {
 	);
 }
 
+function Icon({ children }) {
+	return (
+		<svg
+			className={styles["icon"]}
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="2"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+		>
+			{children}
+		</svg>
+	);
+}
+
 function HotelInfo() {
 	return (
 		<ul className={styles["details"]}>
 			<li>
-				<strong>Adress</strong>
-				<a href={mapsLink} target="_blank" rel="noopener noreferrer">
+				<Icon>{icons.address}</Icon>
+				<a
+					href={mapsLink}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Address: 123 Hotel Road, Nyeri"
+				>
 					123 Hotel Road, Nyeri
 				</a>
 			</li>
 			<li>
-				<strong>Phone</strong>
-				<a href="tel+254708521286">+254708521286</a>
+				<Icon>{icons.phone}</Icon>
+				<a href="tel:+254708521286" aria-label="Phone: +254 708 521 286">
+					+254 708 521 286
+				</a>
 			</li>
 			<li>
-				<strong>Phone</strong>
-				<a href="mailto:kamunyap950@gmail.com">Email</a>
+				<Icon>{icons.email}</Icon>
+				<a
+					href="mailto:kamunyap950@gmail.com"
+					aria-label="Email: kamunyap950@gmail.com"
+				>
+					kamunyap950@gmail.com
+				</a>
 			</li>
 			<li>
-				<strong>Reception</strong>
-				<a href="http://wa.me/+254708521286">Open 24 hours</a>
+				<Icon>{icons.reception}</Icon>
+				<a
+					href="https://wa.me/254708521286"
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Reception on WhatsApp, open 24 hours"
+				>
+					Open 24 hours
+				</a>
 			</li>
 		</ul>
 	);
