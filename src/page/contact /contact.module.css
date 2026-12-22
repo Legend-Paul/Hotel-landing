@@ -52,6 +52,7 @@
 	color: var(--color-text-muted);
 	cursor: pointer;
 	transition: transform var(--transition);
+	position: relative;
 }
 
 .details li:hover {
@@ -60,6 +61,12 @@
 
 .details strong {
 	color: var(--color-primary);
+}
+
+.details a::after {
+	position: absolute;
+	content: "";
+	inset: 0;
 }
 
 .details a:hover {
