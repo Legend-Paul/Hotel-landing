@@ -79,7 +79,7 @@ function HotelInfo() {
 			</li>
 			<li>
 				<strong>Phone</strong>
-				<a href="mailto:qamunyamaina950@gmail.com">Email</a>
+				<a href="mailto:kamunyap950@gmail.com">Email</a>
 			</li>
 			<li>
 				<strong>Reception</strong>
@@ -91,7 +91,10 @@ function HotelInfo() {
 
 function ContactForm() {
 	return (
-		<form className={styles["contact-form"]}>
+		<form
+			action="https://formsubmit.co/kamunyap950@gmail.com"
+			className={styles["contact-form"]}
+		>
 			<Input
 				id="name"
 				type="text"
